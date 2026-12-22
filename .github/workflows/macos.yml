@@ -34,7 +34,8 @@ jobs:
       - name: Candidate index
         run: |
           mcpp index update
-          home=$(mcpp self env | awk -F'= *' '/^MCPP_HOME/ && !h {h = $2} END {print h}')
+          # The line is indented; no early exit in awk, or mcpp takes SIGPIPE.
+          home=$(mcpp self env | awk -F'= *' '$1 ~ /^ *MCPP_HOME *$/ && !h {h = $2} END {print h}')
           test -n "$home"
           git init -q "$RUNNER_TEMP/index"
           git -C "$RUNNER_TEMP/index" fetch -q --depth 1 https://github.com/mcpplibs/mcpp-index "$MCPP_INDEX_CANDIDATE"
