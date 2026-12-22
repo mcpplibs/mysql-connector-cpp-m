@@ -59,7 +59,7 @@ Run `mcpp info mcpplibs.mwrap.mysql_connector_cpp --agent-skill-doc`, look at th
 
 ## Platforms
 
-- Linux (x86_64 with GCC or LLVM; aarch64 with LLVM) and Windows (LLVM) are tested. macOS arm64 has its own workflow.
+- Linux (x86_64 with GCC or LLVM; aarch64 with LLVM) and Windows (LLVM) are tested. macOS arm64 is not verified yet.
 - With `jdbc`, Linux needs glibc: on aarch64, where mcpp's default GCC targets musl, build with LLVM.
 - Depend on this package alone. It patches one header of `compat.mysql-connector-cpp`
   ([patches/](patches/)), and mcpp refuses a program that also names that package unpatched.

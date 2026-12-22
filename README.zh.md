@@ -59,7 +59,7 @@ Run `mcpp info mcpplibs.mwrap.mysql_connector_cpp --agent-skill-doc`, look at th
 
 ## 平台
 
-- Linux（x86_64 的 GCC 或 LLVM；aarch64 的 LLVM）和 Windows（LLVM）经过测试。macOS arm64 有单独的 workflow。
+- Linux（x86_64 的 GCC 或 LLVM；aarch64 的 LLVM）和 Windows（LLVM）经过测试。macOS arm64 尚未验证。
 - 启用 `jdbc` 时 Linux 需要 glibc：aarch64 上 mcpp 默认的 GCC 目标是 musl，请用 LLVM 构建。
 - 只依赖本包即可。本包给 `compat.mysql-connector-cpp` 的一个头文件打了补丁
   （[patches/](patches/)），程序若再直接依赖未打补丁的该包，mcpp 会拒绝构建。
