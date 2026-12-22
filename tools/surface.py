@@ -18,7 +18,7 @@ written from what it finds; `--check` writes nothing and fails if they differ.
           mcpplibs::mwrap::mysql_connector_cpp
   macros  the constants the X DevAPI headers define as object-like macros, as
           inline constexpr under their names in ...::macros. What is not a
-          constant expression stays a macro (<mwrap/mysql_connector_cpp/macros.hpp>)
+          constant expression stays a macro (<mwrap/mysql-connector-cpp/macros.hpp>)
 """
 import argparse
 import glob

@@ -34,7 +34,7 @@ The C API's argument-list helpers (`OPT_HOST(...)`, `PARAM_STRING(...)` and the 
 several arguments, so they stay macros:
 
 ```cpp
-#include <mwrap/mysql_connector_cpp/macros.hpp>
+#include <mwrap/mysql-connector-cpp/macros.hpp>
 import mcpplibs.mwrap.mysql_connector_cpp;
 ```
 
@@ -44,7 +44,7 @@ While a macro of the same name is defined it expands inside a qualified name too
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.mysql_connector_cpp = { version = "26.7.0", features = ["jdbc"] }
+mcpplibs.mwrap.mysql-connector-cpp = { version = "26.7.0.1", features = ["jdbc"] }
 ```
 
 ```cpp

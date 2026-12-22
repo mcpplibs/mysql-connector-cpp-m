@@ -23,7 +23,7 @@ X DevAPI（`mysqlx::`）、它的 C 接口（`mysqlx_*`）和 JDBC 接口（`sql
 ## 快速开始
 
 ```sh
-mcpp new app --template mcpplibs.mwrap.mysql_connector_cpp@26.7.0
+mcpp new app --template mcpplibs.mwrap.mysql-connector-cpp@26.7.0.1
 cd app && MYSQLX_URL=mysqlx://user:password@host:33060 mcpp run
 ```
 
@@ -31,7 +31,7 @@ cd app && MYSQLX_URL=mysqlx://user:password@host:33060 mcpp run
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.mysql_connector_cpp = "26.7.0"
+mcpplibs.mwrap.mysql-connector-cpp = "26.7.0.1"
 ```
 
 ```cpp
@@ -52,7 +52,7 @@ int main() {
 <summary>Learn or use with an Agent</summary>
 
 ```text
-Run `mcpp info mcpplibs.mwrap.mysql_connector_cpp --agent-skill-doc`, look at the project in the current directory, tell me what this library can do for it and ask what I want to know or do before changing anything.
+Run `mcpp info mcpplibs.mwrap.mysql-connector-cpp --agent-skill-doc`, look at the project in the current directory, tell me what this library can do for it and ask what I want to know or do before changing anything.
 ```
 
 </details>

@@ -7,7 +7,7 @@ description: Talk to a MySQL server from C++ modules (X DevAPI, its C API, or JD
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.mysql_connector_cpp = "26.7.0"
+mcpplibs.mwrap.mysql-connector-cpp = "26.7.0.1"
 ```
 
 ```cpp
@@ -32,7 +32,7 @@ int main() {
   ("two variants"), since the wrapper patches one of its headers.
 - Every `#include` goes before the first `import`.
 - Macros: constants are `mcpplibs::mwrap::mysql_connector_cpp::macros::<NAME>`; for `OPT_*(...)`
-  and `PARAM_*(...)` include `<mwrap/mysql_connector_cpp/macros.hpp>` first.
+  and `PARAM_*(...)` include `<mwrap/mysql-connector-cpp/macros.hpp>` first.
 
 | Feature | Adds |
 |---|---|

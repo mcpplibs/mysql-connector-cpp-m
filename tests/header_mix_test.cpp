@@ -2,7 +2,7 @@
 // rejects a header after an import): the module's names are the headers' own
 // entities. A macro expands even inside a qualified name, so a constant is read
 // from the header first and the macro set aside.
-#include <mwrap/mysql_connector_cpp/macros.hpp>
+#include <mwrap/mysql-connector-cpp/macros.hpp>
 #include <mysqlx/xdevapi.h>
 
 #include <cstdio>

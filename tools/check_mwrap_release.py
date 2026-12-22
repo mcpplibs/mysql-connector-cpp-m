@@ -15,7 +15,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     package = tomllib.loads((root / 'mcpp.toml').read_text(encoding="utf-8"))['package']
     assert package['namespace'] == 'mcpplibs.mwrap', package
-    assert re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*', package['name']), package['name']
+    # One atomic segment; a hyphen in it is an underscore in the module's name.
+    assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', package['name']), package['name']
     upstream = package['metadata']['mwrap']['upstream-version']
     version = package['version']
     assert version == upstream or re.fullmatch(re.escape(upstream) + r'\.[1-9][0-9]*', version), (version, upstream)
