@@ -1,0 +1,56 @@
+# Module wrapper; upstream API preserved. Policy: mcpp-index/docs/mwrap.md.
+[package]
+namespace   = "mcpplibs.mwrap"
+name        = "mysql_connector_cpp"
+version     = "26.7.0"
+description = "MySQL Connector/C++ as C++ modules for mcpp (import mcpplibs.mwrap.mysql_connector_cpp;): the X DevAPI, its C API and macro constants, and JDBC behind the jdbc feature"
+license     = "Apache-2.0"
+authors     = ["mcpp-community"]
+repo        = "https://github.com/mcpplibs/mysql-connector-cpp-m"
+platforms   = ["linux", "macos", "windows"]
+mcpp        = ">=2026.11"
+agent_skill_doc = "docs/skill.md"
+
+[targets.mysql_connector_cpp]
+kind = "lib"
+
+[build]
+# Generated from the connector's headers by tools/surface.py, which checks them.
+# src/jdbc.cppm belongs to the `jdbc` feature.
+sources      = ["src/mysql_connector_cpp.cppm", "src/devapi.cppm", "src/xapi.cppm", "src/macros.cppm"]
+include_dirs = ["include"]
+
+[features]
+jdbc = { sources = ["src/jdbc.cppm"] }
+
+# The library itself: built from source by the consumer's toolchain. The patch
+# moves the standard headers of <mysqlx/xapi.h> out of its extern "C" block: GCC
+# otherwise refuses a file that includes it and imports these modules. Upstream
+# and compat.mysql-connector-cpp stay as they are; a patched package is its own
+# variant, so both edges carry the same patch.
+[dependencies.compat]
+mysql-connector-cpp = { version = "26.7.0", patches = ["patches/0001-xapi-std-headers-outside-extern-c.patch"] }
+
+# JDBC is the connector's own feature; it adds wellwei.libmysqlclient, which on
+# Linux needs glibc.
+[feature-deps.jdbc.compat]
+mysql-connector-cpp = { version = "26.7.0", features = ["jdbc"], patches = ["patches/0001-xapi-std-headers-outside-extern-c.patch"] }
+
+[package.metadata.mwrap]
+upstream-version = "26.7.0"
+
+[[runtime.deploy]]
+from = "LICENSE"
+to   = "licenses/mysql_connector_cpp"
+
+[[runtime.deploy]]
+from = "NOTICE"
+to   = "licenses/mysql_connector_cpp"
+
+[[runtime.deploy]]
+from = "upstream/mysql-connector-cpp/README.txt"
+to   = "licenses/mysql_connector_cpp/upstream"
+
+[[runtime.deploy]]
+from = "upstream/mysql-connector-cpp/LICENSE.txt"
+to   = "licenses/mysql_connector_cpp/upstream"

@@ -1,0 +1,3 @@
+upstream/** -text -whitespace
+# mcpp applies patches byte for byte: keep their line endings on every checkout.
+patches/** -text

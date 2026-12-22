@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/mysql/mysql-connector-cpp/tree/26.7.0",
+  "pruning": "Nothing of the connector is vendored: the library is compat.mysql-connector-cpp 26.7.0, a source package built by the consumer's toolchain (mcpplibs/mysql-connector-cpp). Its README and license are retained here. The module surface is read from the package's headers (tools/surface.py).",
+  "documents": [
+    {
+      "path": "upstream/mysql-connector-cpp/README.txt",
+      "source": "https://github.com/mysql/mysql-connector-cpp/blob/26.7.0/README.txt",
+      "sha256": "f6895366cbb5c817ffaf9e4588b4925e97f7c6977b36331a4702b2ffb97428f3"
+    },
+    {
+      "path": "upstream/mysql-connector-cpp/LICENSE.txt",
+      "source": "https://github.com/mysql/mysql-connector-cpp/blob/26.7.0/LICENSE.txt",
+      "sha256": "13c986e69755dbe442e400a30f51c5dfcbae7a3f8c5619b5a2ae0ceecd4f629c"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+diff --git a/include/mysqlx/xapi.h b/include/mysqlx/xapi.h
+index f26cb3d..11e0288 100644
+--- a/include/mysqlx/xapi.h
++++ b/include/mysqlx/xapi.h
+@@ -72,6 +72,10 @@
+ #define MYSQL_XAPI_H
+ 
+ 
++#include <stdlib.h>
++#include <stdint.h>
++#include <stdbool.h>
++
+ #ifdef	__cplusplus
+ extern "C" {
+ #endif
+@@ -80,10 +84,6 @@ extern "C" {
+ #include "common_constants.h"
+ #include "common/api.h"
+ 
+-#include <stdlib.h>
+-#include <stdint.h>
+-#include <stdbool.h>
+-
+ /**
+   @addtogroup xapi
+   @{

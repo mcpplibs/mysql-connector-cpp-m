@@ -1,0 +1,80 @@
+name: CI
+
+# Linux and Windows; macOS has its own workflow (macos.yml).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # compat.mysql-connector-cpp 26.7.0 as a source package is in mcpp-index#1143,
+  # not yet in the published index: until it is, the run resolves against that
+  # commit, the complete index layout installed as the home's built-in index.
+  MCPP_INDEX_CANDIDATE: "4beb0c857a961af6312784fc819f0af8f5dae568"
+
+jobs:
+  mcpp:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux gcc,          os: ubuntu-24.04,     toolchain: 'gcc@16.1.0',  install: 'gcc 16.1.0',  server: true }
+          - { name: linux llvm,         os: ubuntu-24.04,     toolchain: 'llvm@23.1.3', install: 'llvm 23.1.3', server: true }
+          - { name: linux aarch64 llvm, os: ubuntu-24.04-arm, toolchain: 'llvm@23.1.3', install: 'llvm 23.1.3', server: false }
+          - { name: windows llvm,       os: windows-2025,     toolchain: 'llvm@23.1.3', install: 'llvm 23.1.3', server: true }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Identity, documents and both READMEs
+        run: python3 tools/check_mwrap_release.py
+      - name: Install mcpp
+        uses: mcpp-community/setup-mcpp@v1
+        with:
+          version: "2026.12.13.2"
+          toolchains: ${{ matrix.install }}
+      - name: Candidate index
+        run: |
+          mcpp index update
+          home=$(mcpp self env | awk -F'= *' '/^MCPP_HOME/ && !h {h = $2} END {print h}')
+          test -n "$home"
+          git init -q "$RUNNER_TEMP/index"
+          git -C "$RUNNER_TEMP/index" fetch -q --depth 1 https://github.com/mcpplibs/mcpp-index "$MCPP_INDEX_CANDIDATE"
+          git -C "$RUNNER_TEMP/index" checkout -q FETCH_HEAD
+          python3 "$RUNNER_TEMP/index/tools/ci/prepare_builtin_index.py" --home "$home"
+          echo "MCPP_HOME_DIR=$home" >> "$GITHUB_ENV"
+      - name: Start a MySQL server
+        if: matrix.server
+        run: |
+          tests/server.sh >> "$GITHUB_ENV"
+          echo "MYSQL_TEST_REQUIRE_SERVER=1" >> "$GITHUB_ENV"
+      - name: Tests (X DevAPI, C API, constants, header mixing, a server)
+        run: mcpp test --toolchain "${{ matrix.toolchain }}"
+      - name: Tests with JDBC
+        run: mcpp test --toolchain "${{ matrix.toolchain }}" --features jdbc
+      - name: The exports match the headers
+        if: matrix.name == 'linux llvm'
+        run: |
+          export MWRAP_CLANG="$(ls "$MCPP_HOME_DIR"/registry/data/xpkgs/xim-x-llvm/23.1.3/bin/clang++ "$HOME"/.xlings/data/xpkgs/xim-x-llvm/23.1.3/bin/clang++ 2>/dev/null | head -1)"
+          test -x "$MWRAP_CLANG"
+          export MCPP_HOME="$MCPP_HOME_DIR"
+          python3 tools/surface.py --check
+      - name: The default template (mcpp new, build, run)
+        if: matrix.name == 'linux gcc'
+        run: python3 tools/test_template.py --candidate "$RUNNER_TEMP/index" --home "$MCPP_HOME_DIR" --toolchain "${{ matrix.toolchain }}"

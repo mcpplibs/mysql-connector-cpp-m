@@ -1,0 +1,20 @@
+// Asks a MySQL server (X Protocol, port 33060) for its version.
+//   MYSQLX_URL=mysqlx://user:password@host:33060 mcpp run
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+
+import mcpplibs.mwrap.mysql_connector_cpp;
+
+int main() {
+    const char* url = std::getenv("MYSQLX_URL");
+    try {
+        mysqlx::Session session(url ? url : "mysqlx://root@127.0.0.1:33060");
+        mysqlx::Row row = session.sql("SELECT VERSION()").execute().fetchOne();
+        std::printf("server %s\n", row[0].get<std::string>().c_str());
+    } catch (const mysqlx::Error& error) {
+        std::printf("no server reached: %s\n", error.what());
+        std::printf("set MYSQLX_URL=mysqlx://user:password@host:33060\n");
+    }
+    return 0;
+}

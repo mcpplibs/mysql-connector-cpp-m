@@ -1,0 +1,20 @@
+mysql-connector-cpp-m: C++ module wrapper
+Copyright (c) 2026 mcpp-community contributors
+
+The wrapper contributions are licensed under the Apache License, Version 2.0.
+Upstream code and dependencies retain their original licenses and copyright
+notices. MySQL Connector/C++ is distributed under GPL-2.0 with the Universal
+FOSS Exception, version 1.0; a program that links it is subject to those terms.
+
+  Copyright (c) 2008, 2026, Oracle and/or its affiliates.
+
+Its original README and license are retained in upstream/mysql-connector-cpp/.
+The library itself is compat.mysql-connector-cpp 26.7.0, a source package built
+by the consumer's toolchain. Provenance and checksums are recorded in
+upstream/documents.json.
+
+patches/ changes upstream files as the consumer builds them; the changed files
+stay under upstream's license.
+
+The wrapper declares again, under mcpplibs::mwrap::mysql_connector_cpp, the
+entities the headers give internal linkage (tools/surface.py).

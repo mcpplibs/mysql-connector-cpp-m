@@ -1,0 +1,4 @@
+[template]
+description  = "An X DevAPI session with import mcpplibs.mwrap.mysql_connector_cpp"
+default      = true
+post_message = "Set MYSQLX_URL to your server, then `mcpp run`."
