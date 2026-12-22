@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  MCPP_INDEX_CANDIDATE: "4beb0c857a961af6312784fc819f0af8f5dae568"
+  MCPP_INDEX_CANDIDATE: "a2c31b6a2f026ad9ddfa5ab2838542e2857c8e3a"
 
 jobs:
   macos:

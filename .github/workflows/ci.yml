@@ -19,7 +19,7 @@ env:
   # compat.mysql-connector-cpp 26.7.0 as a source package is in mcpp-index#1143,
   # not yet in the published index: until it is, the run resolves against that
   # commit, the complete index layout installed as the home's built-in index.
-  MCPP_INDEX_CANDIDATE: "4beb0c857a961af6312784fc819f0af8f5dae568"
+  MCPP_INDEX_CANDIDATE: "a2c31b6a2f026ad9ddfa5ab2838542e2857c8e3a"
 
 jobs:
   mcpp:
